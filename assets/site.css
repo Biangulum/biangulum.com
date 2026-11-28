@@ -249,3 +249,18 @@ a:hover { text-decoration-thickness: 2px; }
   .content .wrap { margin-inline: 0; max-width: 46rem; padding-inline: clamp(2.5rem, 4vw, 5rem); }
   .content .block:first-child { padding-top: 5rem; }
 }
+
+/* Very wide screens. From 1480px the white content sheet is only as wide as the text plus its
+   padding, and the space to its right takes the side column's colour. From 1600px the page scales
+   with the screen (1rem = 1% of the screen width, at least 16px, at most 19.2px, and limited by
+   height on unusually wide screens): the side column and the white sheet are both 44rem wide. */
+@media (min-width: 92.5rem) {
+  .content { background: var(--side-bg); }
+  .content > main, .content > .site-footer { background: var(--bg); max-width: 46rem; }
+}
+@media (min-width: 100rem) {
+  html { font-size: max(16px, min(1vw, 1.778vh, 19.2px)); }
+  .layout { grid-template-columns: 44rem minmax(0, 1fr); }
+  .content > main, .content > .site-footer { max-width: 44rem; }
+  .content .wrap { max-width: none; }
+}
