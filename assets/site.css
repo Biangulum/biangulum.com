@@ -250,14 +250,20 @@ a:hover { text-decoration-thickness: 2px; }
   .content .block:first-child { padding-top: 5rem; }
 }
 
-/* Large screens. From 1600px the page scales with the screen (1rem = 1% of the screen width,
-   at least 16px, at most 19.2px, and limited by height on unusually wide screens). On the home
-   page the side column and the content column are both 44rem wide and centred as a pair; the space
-   on both sides takes a darker shade of the side column's colour, so the pair reads as one block. */
-@media (min-width: 100rem) {
-  html { font-size: max(16px, min(1vw, 1.778vh, 19.2px)); }
-  body.home { background: var(--edge-bg); }
-  .layout { max-width: 88rem; margin-inline: auto; grid-template-columns: 1fr 1fr; }
+/* Large screens (home page). From 1280px the side column and the content column are equal halves.
+   From 1504px both stop growing at 44rem and are centred as a pair; the space on both sides takes a
+   darker shade of the side column's colour, so the pair reads as one block. From 1600px the page
+   also scales with the screen (1rem = 1% of the screen width, at least 16px, at most 19.2px, and
+   limited by height on unusually wide screens). */
+@media (min-width: 80rem) {
+  .layout { grid-template-columns: 1fr 1fr; }
   .content { background: var(--bg); }
   .content .wrap { max-width: none; }
+}
+@media (min-width: 94rem) {
+  body.home { background: var(--edge-bg); }
+  .layout { max-width: 88rem; margin-inline: auto; }
+}
+@media (min-width: 100rem) {
+  html { font-size: max(16px, min(1vw, 1.778vh, 19.2px)); }
 }
